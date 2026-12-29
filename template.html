@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TS-GLDC: A Passive Colour-Change Tape for Domestic LPG Leaks</title>
+<meta name="description" content="Technical paper on TS-GLDC, a proposed ₹50 electricity-free LPG leak indicator tape: leak models, design targets, risks, test plan and roadmap. Research stage.">
+<meta property="og:title" content="TS-GLDC technical paper"><meta property="og:description" content="A proposed ₹50, electricity-free tape that shows LPG leaks. Models, risks, test plan and roadmap.">
+<style>
+@font-face{font-family:Serif4;src:url(fonts/source-serif-4-latin-wght-normal.woff2);font-weight:200 900;font-display:swap}
+@font-face{font-family:Serif4;src:url(fonts/source-serif-4-latin-wght-italic.woff2);font-weight:200 900;font-style:italic;font-display:swap}
+@font-face{font-family:Anek;src:url(fonts/anek-latin-latin-wght-normal.woff2);font-weight:100 800;font-display:swap}
+:root{--ink:#16222e;--soft:#5b6874;--line:#d5dce2;--blue:#1b5fb4;--wash:#f3f6f8;--sans:Anek,system-ui,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.62 Serif4,Georgia,serif}
+a{color:var(--blue);text-underline-offset:2px}a:focus-visible,summary:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+header{background:#10253a;color:#fff;padding:64px 24px 44px}header>div{max-width:1120px;margin:auto}
+header .kind{font:600 15px var(--sans);color:#ffb48a;margin:0 0 14px}h1{font:700 clamp(32px,5vw,54px)/1.08 var(--sans);margin:0;max-width:19ch;text-wrap:balance}
+header .sub{font-size:20px;max-width:58ch;color:#d3dee8;margin:18px 0 30px}
+.meta{display:flex;flex-wrap:wrap;gap:12px 40px;margin:0;font:15px/1.4 var(--sans)}.meta dt{color:#9fb3c5}.meta dd{margin:0;font-weight:600}.meta a{color:#fff}
+.btn{display:inline-block;margin-top:28px;background:#fff;color:#10253a;font:600 16px var(--sans);padding:11px 20px;border-radius:4px;text-decoration:none}
+.emerg{background:#fdeee6;border-bottom:1px solid #f3c9b2;font:16px/1.45 var(--sans);padding:13px 24px}.emerg p{max-width:1120px;margin:auto}
+.wrap{max-width:1120px;margin:auto;padding:0 24px;display:grid;grid-template-columns:230px minmax(0,760px);gap:64px}
+nav{position:sticky;top:0;align-self:start;max-height:100vh;overflow:auto;padding:44px 0 24px;font:15px/1.35 var(--sans)}nav b{display:block;margin-bottom:8px}nav ol{list-style:none;margin:0;padding:0}nav a{display:block;padding:5px 0;color:var(--soft);text-decoration:none}nav a:hover{color:var(--blue)}nav a.on{color:var(--ink);font-weight:600}
+main{padding:20px 0 80px}section{padding-top:28px}h2{font:700 29px/1.2 var(--sans);margin:24px 0 12px}h3{font:600 20px/1.3 var(--sans);margin:30px 0 6px}p{margin:0 0 16px}li{margin-bottom:8px}
+.abstract{background:var(--wash);padding:8px 30px 16px;margin-top:28px}.kw,.small{font-size:15px;color:var(--soft)}
+figure{margin:28px 0 32px;border-top:2px solid var(--ink);border-bottom:1px solid var(--line);padding:16px 0 12px}figure svg{width:100%;min-width:620px;height:auto;display:block;font-family:var(--sans)}figcaption{font:15px/1.45 var(--sans);color:var(--soft);margin-top:10px}figcaption b{color:var(--ink)}
+.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;font:15px/1.4 var(--sans);margin:10px 0 24px;font-variant-numeric:tabular-nums}caption{text-align:left;font-weight:600;padding-bottom:8px}th,td{text-align:left;vertical-align:top;padding:8px 12px 8px 0;border-bottom:1px solid var(--line)}thead th{border-bottom:2px solid var(--ink)}
+.eq{display:flex;justify-content:space-between;align-items:center;gap:16px;font-size:20px;margin:6px 0 18px;padding:8px 0 8px 28px;overflow-x:auto}.eq b{font:15px var(--sans);color:var(--soft)}
+.note{background:#e8f7f3;padding:16px 20px;margin:12px 0 20px}.ref{font:13px var(--sans);text-decoration:none;white-space:nowrap}
+details.data{font:15px var(--sans);margin-top:10px}summary{cursor:pointer;color:var(--blue)}.refs{font-size:15.5px;overflow-wrap:anywhere}code{font-size:.88em;background:var(--wash);padding:1px 5px}
+#tip{position:fixed;pointer-events:none;background:var(--ink);color:#fff;font:14px var(--sans);padding:5px 9px;border-radius:4px;opacity:0;z-index:9}.hit:hover{fill-opacity:.25}
+footer{border-top:1px solid var(--line);padding:24px;font:15px var(--sans);color:var(--soft);text-align:center}
+@media(max-width:900px){.wrap{display:block;padding:0 18px}nav{position:static;max-height:none;padding:24px 0 0}nav ol{columns:2;column-gap:20px}.abstract{padding:4px 18px 10px}header{padding:44px 18px 32px}body{font-size:16.5px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@page{size:A4;margin:17mm 16mm}
+@media print{body{font-size:10.5pt;line-height:1.48}.wrap{display:block;padding:0}nav,.btn,details.data,#tip,footer{display:none}header{padding:30px 26px;-webkit-print-color-adjust:exact;print-color-adjust:exact}.emerg,.abstract,.note{-webkit-print-color-adjust:exact;print-color-adjust:exact}figure,tr,.eq,.note{break-inside:avoid}h2,h3,caption{break-after:avoid}h2{font-size:18pt}h3{font-size:13pt}table,figcaption{font-size:9.3pt}figure svg{min-width:0}.scroll{overflow:visible}main{padding:0}section{padding-top:8px}}
+</style></head><body>
+<header><div><p class="kind">Technical paper · Research stage, no prototype yet</p><h1>TS-GLDC: a passive colour-change tape for domestic LPG leaks</h1>
+<p class="sub">Physical basis, design targets, failure analysis and test plan for a ₹50 leak indicator that needs no electricity.</p>
+<dl class="meta"><div><dt>Author</dt><dd>Akshat Sarkar, Jamshedpur</dd></div><div><dt>Version</dt><dd>1.0, December 2026</dd></div><div><dt>Supported by</dt><dd>Emergent Ventures, Mercatus Center</dd></div><div><dt>Contact</dt><dd><a href="https://www.linkedin.com/in/akshat-sarkar-533920436/">LinkedIn</a></dd></div></dl>
+<a class="btn" href="TS-GLDC-paper.pdf">Download the PDF</a></div></header>
+<div class="emerg"><p><strong>Smell gas right now?</strong> Do not wait for any tape. Shut the regulator if it is safe, open windows, touch no switches, get everyone out and call <a href="tel:1906">1906</a> from outside.</p></div>
+<div class="wrap"><nav aria-label="Contents"><b>Contents</b><ol><!--TOC--></ol></nav><main><!--BODY--></main></div>
+<footer>TS-GLDC technical paper, version 1.0. Text and figures © 2026 Akshat Sarkar.</footer><div id="tip"></div>
+<script>
+const tip=document.getElementById('tip');document.addEventListener('pointerover',e=>{const t=e.target.dataset&&e.target.dataset.tip;tip.style.opacity=t?1:0;if(t){tip.textContent=t;const r=e.target.getBoundingClientRect();tip.style.left=Math.min(r.left+16,innerWidth-tip.offsetWidth-8)+'px';tip.style.top=r.top-30+'px'}});
+const L=[...document.querySelectorAll('nav a')],io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)L.forEach(a=>a.classList.toggle('on',a.hash==='#'+e.target.id))}),{rootMargin:'-10% 0px -80%'});document.querySelectorAll('main section').forEach(s=>io.observe(s));
+</script></body></html>

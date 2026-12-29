@@ -1,0 +1,193 @@
+<section id="abstract" class="abstract"><h2>Abstract</h2>
+<p>Liquefied petroleum gas (LPG) cooks food in {{homes}} crore active Indian households [[ppac]]. It is heavier than air, forms a flammable mixture at about 1.8% by volume [[nrl]], and has almost no smell of its own. The usual household warning is an added odorant, which only works when someone is present, awake and able to smell it. State-wise records show about 1,869 LPG cylinder accidents and 473 deaths between April 2021 and September 2024 [[factly]].</p>
+<p>TS-GLDC is a proposed indicator tape for the joints where domestic leaks begin. It is meant to change colour in the presence of leaking LPG, with no battery, sensor or mains power, at a target retail price of ₹50. This paper sets out the technical case for the idea and, just as importantly, the ways it could fail. It models leak rates, gas build-up at floor level, odorant levels as a cylinder empties, the smallest signal a passive tape could show, and the statistics needed to trust one.</p>
+<p>Three results shape the programme. First, a 0.5 mm hole after the regulator passes about {{q05}} litres of gas an hour, while the same hole at cylinder pressure passes about {{q05h}}, so the two sides need separate targets. Second, the odorant in the vapour of a full cylinder is modelled at only about {{od1}} ppm, and rises several-fold as the cylinder empties, so <strong>the full cylinder is the hardest case</strong>. Third, if one home in 1,000 has a leak in a replacement period, a tape with a 1% false-change rate would be right only about {{ppv1}} of the times it changes. False alarms, not sensitivity alone, may decide whether the idea works.</p>
+<p><strong>No prototype has been built or tested.</strong> Every performance number here is a target or a model output. The active material is withheld until patent advice has been taken.</p>
+<p class="kw"><strong>Keywords</strong> LPG safety · passive gas indicator · ethyl mercaptan · colour-change tape · low-cost safety · India</p></section>
+
+<section id="s1"><h2>1. Introduction</h2>
+<h3>1.1 The problem</h3>
+<p>A domestic cylinder is a simple system: a valve, a regulator, a hose and a stove. Each connection is made by hand, and the cylinder is reconnected at every refill. Seals wear, hoses crack and regulators are sometimes not seated properly. A study of burn admissions cited by the Clean Cooking Alliance traced most cylinder cases to leaking hardware such as cracked hoses and faulty valves or regulators [[cca]].</p>
+<p>The gas makes a small fault worse. At 1.5 to 2 times the density of air, it "would normally settle down at ground level" and collect in low places [[nrl]]. A person standing at the stove breathes air from above the layer that is becoming dangerous.</p>
+{{fig:kitchen|Where a tape would sit, and why. The indicators (blue rings) are at the joints. The escaped gas (orange) sinks and spreads along the floor. A wall-mounted alarm must wait for gas to reach it.}}
+<h3>1.2 Why smell is not enough</h3>
+<p>Indian LPG is odorised, usually with ethyl mercaptan. The dose is meant to make gas noticeable at one fifth of its lower flammable limit [[nrl]]. This is an excellent safeguard and TS-GLDC does not replace it. It has known gaps:</p>
+<ul><li><strong>Nobody is there.</strong> The kitchen is empty, or the family is asleep.</li><li><strong>The person cannot smell it.</strong> In one study, 45% of older participants could not detect ethyl mercaptan at the safety-standard level [[cain]].</li><li><strong>The nose adapts.</strong> Continued low exposure dulls the ability to notice the smell [[ray]].</li><li><strong>The odorant can fade</strong> through adsorption or chemical change before it reaches the user [[fade]].</li></ul>
+<h3>1.3 The scale of reported harm</h3>
+<p>The 1,869 accidents and 473 deaths cover three and a half years [[factly]]. Against today's customer base that is roughly {{perm}} reported accidents per million homes a year. Two cautions apply. The figure counts <em>reported</em> accidents, not leaks, and the number of small leaks that never become accidents is unknown. Oil-company and police records also use different definitions and do not agree [[factly]]. Estimating the true leak rate is therefore a research task in this programme (Section 8.4), not something this paper assumes.</p>
+<h3>1.4 What this paper contributes</h3>
+<ol><li>A set of measurable requirements for a passive LPG indicator (Section 3).</li><li>Open calculations linking hole size, gas build-up, odorant supply and visible signal (Sections 4 and 5).</li><li>A test plan with sample sizes fixed before any result is known (Section 8).</li><li>Stop conditions that would end or redirect the project (Section 11).</li></ol></section>
+
+<section id="s2"><h2>2. Existing solutions</h2>
+<div class="scroll"><table><caption>Table 1. Ways a household can find an LPG leak today</caption><thead><tr><th>Method</th><th>Strength</th><th>Limit</th><th>Needs power</th></tr></thead><tbody>
+<tr><td>Added odorant</td><td>Already in every cylinder; covers the whole room</td><td>Needs a person who is present, awake and able to smell</td><td>No</td></tr>
+<tr><td>Soap solution</td><td>Very cheap; shows the exact spot</td><td>A one-time check that someone must remember to do</td><td>No</td></tr>
+<tr><td>Electronic alarm</td><td>Loud, continuous, wakes people up</td><td>Price (one Indian listing: ₹2,699 [[navkar]]), power, sensor ageing</td><td>Yes</td></tr>
+<tr><td>Safer hose and regulator</td><td>Prevents leaks in the first place</td><td>Must be replaced on time; does not show a failure</td><td>No</td></tr>
+<tr><td>TS-GLDC (proposed)</td><td>Low target price; continuous; marks the joint</td><td>Silent; unproven; must be looked at; covers only the joint it is on</td><td>No</td></tr></tbody></table></div>
+<h3>2.1 Evidence that indicator tapes can work</h3>
+<p>Colour-change tape is not a new idea. For hydrogen it is a commercial product. A tape developed from NASA-supported work changes within about 10 seconds in pure hydrogen and in about three minutes at 1% [[nasa]]. The makers of DetecTape report that the indicator still responded after temperature cycling from −7 °C to 44 °C and humidity cycling up to 94% [[doe]].</p>
+<p>This supports the <em>format</em>. It says nothing about LPG. Hydrogen is a small, reactive molecule. Propane and butane are saturated hydrocarbons that react with very little at room temperature, so a hydrogen chemistry cannot simply be reused.</p>
+<h3>2.2 Closest prior art</h3>
+<p>Korean patent publication KR20030073464A describes an adhesive tape with a colour layer that reacts with the odorant in fuel gas [[kr]]. It is directly relevant, and it means <strong>this project does not claim to be the first gas-leak tape</strong>. Its legal status and scope need review by a patent professional. Glass detector tubes for ethyl mercaptan are also sold commercially, with stated detection limits near 0.2 ppm [[gastec]]. They show that visible detection at low levels is possible, but they use a pump and a sealed, single-use tube rather than a tape left in a kitchen for months.</p>
+<h3>2.3 The gap</h3>
+<p>The searches made for this paper did not find a widely sold, low-cost colour-change tape made for domestic LPG joints in India. That is a statement about the search, not proof that none exists. The open question is whether such a tape can be cheap, durable and rarely wrong at the same time.</p></section>
+
+<section id="s3"><h2>3. Design requirements</h2>
+<p>These are targets set before testing, so that results can be judged against them. "Must" items are needed for a safe product. "Should" items affect usefulness.</p>
+<div class="scroll"><table><caption>Table 2. Target requirements</caption><thead><tr><th>ID</th><th>Requirement</th><th>Target</th><th>Level</th></tr></thead><tbody>
+<tr><td>R1</td><td>Detect a small regulated leak</td><td>Visible change within 60 min at 10 L/h</td><td>Must</td></tr>
+<tr><td>R2</td><td>Detect a larger leak</td><td>Visible change within 5 min at 100 L/h</td><td>Must</td></tr>
+<tr><td>R3</td><td>Work with a full, freshly filled cylinder</td><td>Meets R1 at the lowest odorant level expected in service</td><td>Must</td></tr>
+<tr><td>R4</td><td>Avoid false changes</td><td>Below 0.1% of tapes per replacement period</td><td>Must</td></tr>
+<tr><td>R5</td><td>Be easy to see</td><td>Colour difference ΔE<sub>00</sub> of at least 10, seen from 1 m at 100 lux</td><td>Must</td></tr>
+<tr><td>R6</td><td>Not depend on colour vision</td><td>Lightness change ΔL* of at least 20</td><td>Must</td></tr>
+<tr><td>R7</td><td>Keep the evidence</td><td>Change stays visible for at least 7 days after exposure</td><td>Must</td></tr>
+<tr><td>R8</td><td>Survive a kitchen</td><td>4 months at up to 45 °C and 90% humidity, with oil and steam</td><td>Must</td></tr>
+<tr><td>R9</td><td>Show when it is no longer reliable</td><td>Expiry is clear without a phone or special tool</td><td>Must</td></tr>
+<tr><td>R10</td><td>Do no harm to the installation</td><td>No corrosion, no attack on rubber, no blocking of safety parts</td><td>Must</td></tr>
+<tr><td>R11</td><td>Be safe to touch and throw away</td><td>Non-toxic in normal use; ordinary household waste</td><td>Must</td></tr>
+<tr><td>R12</td><td>Be affordable</td><td>₹50 retail</td><td>Should</td></tr>
+<tr><td>R13</td><td>Be simple to fit</td><td>Correctly fitted by 95% of first-time users from pictures alone</td><td>Should</td></tr></tbody></table></div>
+<p>R4 is much stricter than it first appears. Section 5.3 shows why.</p>
+<h3>3.1 What the tape must never become</h3>
+<p>An unchanged tape must not be read as "safe". It covers only the joint it is wrapped around, and it can miss. The packaging has to say this in plain words and pictures: <strong>if you smell gas, act, whatever the tape shows.</strong></p></section>
+
+<section id="s4"><h2>4. How a domestic leak behaves</h2>
+<h3>4.1 The gas</h3>
+<p>Commercial LPG varies by source and season. For calculation, this paper assumes a leaking gas of 40% propane and 60% butane by moles at 30 °C. That gives a mean molar mass of {{mm}} g/mol, a density of {{rho}} kg/m³ and a density relative to air of {{rel}}, inside the published range of 1.5 to 2.0 [[nrl]].</p>
+<h3>4.2 Where it leaks</h3>
+{{fig:joints|Six candidate leak points. Points 1 and 2 (cylinder seal and regulator seat) are at or near cylinder pressure. Points 3 to 6 (hose ends, hose body and stove) are at the regulator's low outlet pressure.}}
+<h3>4.3 How fast it leaks</h3>
+<p>After the regulator, the pressure is low and the flow through a small hole follows the ordinary orifice equation:</p>
+<div class="eq"><span><i>Q</i> = <i>C</i><sub>d</sub> <i>A</i> √(2Δ<i>p</i> / ρ)</span><b>(1)</b></div>
+<p>where <i>A</i> is the hole area, Δ<i>p</i> is the outlet pressure (300 mm of water, about 2.94 kPa) and <i>C</i><sub>d</sub> is taken as 0.6. At cylinder pressure the flow is choked, meaning it reaches the speed of sound in the hole:</p>
+<div class="eq"><span><i>ṁ</i> = <i>C</i><sub>d</sub> <i>A</i> <i>p</i><sub>0</sub> √(γ<i>M</i>/<i>RT</i>) · (2/(γ+1))<sup>(γ+1)/(2(γ−1))</sup></span><b>(2)</b></div>
+<p>with <i>p</i><sub>0</sub> assumed to be 6 bar absolute and γ = 1.12. Both are idealised. A real crack is long and narrow and will usually pass less gas than a clean round hole of equal area.</p>
+{{fig:c_leak|Leak rate against hole size, from equations 1 and 2. Both axes are logarithmic. For the same hole, the cylinder side leaks about {{ratio}} times faster.}}
+<h3>4.4 How the gas builds up</h3>
+<p>Take a zone of volume <i>V</i> with <i>n</i> air changes per hour. If the gas mixes evenly inside it, the concentration after time <i>t</i> is:</p>
+<div class="eq"><span><i>c</i>(<i>t</i>) = (<i>Q</i> / <i>nV</i>) (1 − e<sup>−<i>nt</i></sup>)</span><b>(3)</b></div>
+<p>LPG does not mix evenly through a still room. As a cautious case, the model confines it to the lowest 30 cm of a 2.5 m × 3 m kitchen, a volume of 2.25 m³, with 0.5 air changes per hour. The computer model also counts the leaking gas itself in the outflow.</p>
+{{fig:c_room|Modelled gas level in the 30 cm floor layer. At 40 L/h the layer reaches the flammable limit in about {{t40}} hours, and at 80 L/h in about {{t80}} hours. At 15 L/h it levels off below the limit.}}
+<p>This is a bounding model, not a prediction for any real kitchen. Windows, doors, fans and movement change the answer greatly, and gas close to the leak can be flammable much sooner. The point is comparative. A modest regulated leak can take an hour or more to make a dangerous layer. <strong>That hour is the window in which an early visible warning could help.</strong> A large cylinder-side leak may leave only minutes, too short to rely on a silent tape.</p></section>
+
+<section id="s5"><h2>5. Can a passive tape detect it?</h2>
+<h3>5.1 Two possible targets</h3>
+<p>A colour layer needs something to respond to. In principle there are two options.</p>
+<div class="scroll"><table><caption>Table 3. What the tape could respond to</caption><thead><tr><th></th><th>The hydrocarbon (propane, butane)</th><th>The odorant (ethyl mercaptan)</th></tr></thead><tbody>
+<tr><td>Amount in the leak</td><td>Nearly 100% of the gas</td><td>A few parts per million</td></tr>
+<tr><td>Reactivity at room temperature</td><td>Very low</td><td>High; thiols bind and react readily</td></tr>
+<tr><td>Main technical risk</td><td>Too little change to see</td><td>Too little odorant to react with</td></tr>
+<tr><td>Main false-alarm risk</td><td>Other solvents and vapours</td><td>Other sulphur compounds, including those from food</td></tr>
+<tr><td>Known precedent</td><td>None found for a simple tape</td><td>Detector tubes [[gastec]]; Korean patent publication [[kr]]</td></tr></tbody></table></div>
+<p>This is general background and does not say which route or material the project will use. Because the odorant route has the tighter limit, it is modelled here as the demanding case.</p>
+<h3>5.2 How much odorant is there?</h3>
+<p>IS 4576:1999 asks for at least 20 ppm of ethyl mercaptan at the first despatch point [[is4576]]. That edition has since been revised, so the current text must be checked. This paper reads the figure as parts per million by mass in the liquid.</p>
+<p>The tape meets vapour, not liquid. Ethyl mercaptan is less volatile than LPG, so it prefers to stay in the liquid. Published vapour-to-liquid ratios for it in propane run from about 0.2 to 0.35 [[us]]. As vapour is drawn off, the remaining liquid becomes richer in odorant. For a constant ratio <i>K</i>, with <i>f</i> the fraction of LPG left:</p>
+<div class="eq"><span><i>y</i>(<i>f</i>) = <i>K</i> <i>x</i><sub>0</sub> <i>f</i><sup> <i>K</i>−1</sup></span><b>(4)</b></div>
+{{fig:c_odor|Modelled odorant level in the vapour as a cylinder empties, for K = 0.25. The shaded band covers K = 0.20 to 0.35. A full cylinder gives about {{od1}} ppm; with 10% left it gives about {{od10}} ppm.}}
+<p>This has a practical consequence. <strong>A tape tested only on a nearly empty cylinder could pass easily and then fail on a new one.</strong> Tests must use the lowest level expected in service. Real LPG is not an ideal mixture, and odorant can be lost to steel and rubber, so the true level could be lower still.</p>
+<h3>5.3 The smallest visible signal</h3>
+<p>For a layer to look different, enough molecules must react. Using the Beer-Lambert relation, the amount per unit area is Γ = <i>A</i>/(1000 ε), with <i>A</i> the change in optical density and ε the molar absorption coefficient. For an assumed change of 0.1, a strong dye (ε = 10⁴ L mol⁻¹ cm⁻¹) and 10 cm² of tape, the layer must catch about {{load}} nanomoles.</p>
+<p>The leak supplies odorant at a rate set by its flow and concentration. If the tape catches a fraction η of what passes, the shortest possible time is:</p>
+<div class="eq"><span><i>t</i><sub>min</sub> = Γ<i>S</i> / (η <i>y</i> <i>Q</i> / <i>V</i><sub>m</sub>)</span><b>(5)</b></div>
+<p>where <i>S</i> is the tape area and <i>V</i><sub>m</sub> the molar volume of the gas.</p>
+{{fig:c_signal|Shortest possible time to a visible change with a full cylinder, for three capture fractions. This is a supply limit. Slow chemistry or slow diffusion can only make it longer.}}
+<p>At 10 L/h and 10% capture the limit is about {{s10}} minutes, inside the 60-minute target of R1. At 1% capture it becomes about {{s1}} hours and R1 fails, whatever the chemistry. So the way gas is guided through the tape matters as much as the colour material. A pipe wrap that lets gas escape along its edges could fail even with an excellent indicator.</p>
+<h3>5.4 Why false alarms may decide everything</h3>
+<p>Suppose a fraction <i>P</i> of homes has a real leak during one replacement period. If the tape catches a fraction <i>s</i> of them, and changes falsely in a fraction <i>F</i> of leak-free homes, the chance that a changed tape means a real leak is:</p>
+<div class="eq"><span>PPV = <i>P s</i> / (<i>P s</i> + (1 − <i>P</i>) <i>F</i>)</span><b>(6)</b></div>
+{{fig:c_ppv|Trust in a colour change against the false-change rate, for three assumed leak rates and 95% sensitivity. The true leak rate is not known.}}
+<p>With one leak per 1,000 homes, a 1% false rate makes about nine in ten changes false alarms, and people would soon ignore the tape. At 0.1% about half are real. At 0.01% about {{ppv01}} are. A tape that is "99% accurate" could still be useless in practice. This is why R4 is a "must".</p></section>
+
+<section id="s6"><h2>6. Concept</h2>
+{{fig:section|Generic construction. The active layer, its formula and any project-specific features are deliberately left out.}}
+<p>The project starts from the same general construction as existing indicator tapes: a clear outer film, an active layer and an adhesive. Each layer brings its own conflict.</p>
+<div class="scroll"><table><caption>Table 4. Design conflicts to resolve</caption><thead><tr><th>Layer</th><th>It must</th><th>But also</th></tr></thead><tbody>
+<tr><td>Outer film</td><td>Stop oil, steam and cooking fumes</td><td>Stay clear and flexible for months</td></tr>
+<tr><td>Active layer</td><td>React quickly to a very small signal</td><td>Ignore onions, garlic, cleaners and smoke</td></tr>
+<tr><td>Adhesive</td><td>Seal well enough to guide gas through the tape</td><td>Let gas pass, and peel off cleanly</td></tr>
+<tr><td>Whole tape</td><td>Fit curved, uneven joints</td><td>Never hide or jam a safety part</td></tr></tbody></table></div>
+<h3>6.1 From leak to action</h3>
+{{fig:response|The full chain. A perfect colour change has no value if nobody looks at it.}}
+<p>The most natural moment to look is the refill, when the user is already handling the regulator. Between refills, the tape depends on habit. The home pilot will therefore measure how often people look, not just whether the colour changes.</p></section>
+
+<section id="s7"><h2>7. Failure analysis</h2>
+{{fig:fault|Simplified fault tree. TS-GLDC adds one more layer to the branch where a leak goes unnoticed. It does not prevent leaks or remove ignition sources.}}
+<div class="scroll"><table><caption>Table 5. Main failure modes. Severity (S), likelihood (L) and difficulty of detection (D) are early judgements from 1 to 5, to be revised with data</caption><thead><tr><th>Failure</th><th>Effect</th><th>S</th><th>L</th><th>D</th><th>Score</th><th>Planned control</th></tr></thead><tbody>
+<tr><td>No change during a real leak</td><td>False comfort</td><td>5</td><td>3</td><td>5</td><td>75</td><td>Worst-case odorant tests; "unchanged is not safe" label</td></tr>
+<tr><td>Changed, but nobody looks</td><td>Warning wasted</td><td>5</td><td>4</td><td>3</td><td>60</td><td>Placement study; refill-time checks</td></tr>
+<tr><td>Tape has expired</td><td>Silent loss of protection</td><td>5</td><td>3</td><td>4</td><td>60</td><td>R9; ageing tests</td></tr>
+<tr><td>Changes because of food or cleaners</td><td>People stop trusting it</td><td>3</td><td>4</td><td>3</td><td>36</td><td>Interference tests; R4</td></tr>
+<tr><td>Fitted on the wrong part</td><td>Leak passes elsewhere</td><td>4</td><td>3</td><td>3</td><td>36</td><td>Picture-only fitting trials; R13</td></tr>
+<tr><td>Tape damages a seal or metal</td><td>Creates a leak</td><td>5</td><td>1</td><td>4</td><td>20</td><td>Contact and corrosion tests; R10</td></tr>
+<tr><td>User tries to mend a leak with it</td><td>Dangerous misuse</td><td>5</td><td>2</td><td>2</td><td>20</td><td>Label: "Shows leaks. Does not stop them."</td></tr></tbody></table></div></section>
+
+<section id="s8"><h2>8. Test plan</h2>
+<h3>8.1 Safety rule</h3>
+<div class="note"><strong>No flammable-gas test will be done at home or at school.</strong> All work with LPG or odorant gas belongs in a qualified laboratory, run by trained staff with suitable extraction and gas alarms. Work outside that laboratory is limited to gas-free tasks such as adhesion, visibility and fitting.</div>
+<h3>8.2 Test rig</h3>
+{{fig:rig|Outline of the flow-through test for discussion with a laboratory. Gas flows past the sample and is safely extracted, so it does not collect in a sealed box.}}
+<h3>8.3 Test matrix</h3>
+<div class="scroll"><table><caption>Table 6. Planned tests</caption><thead><tr><th>Question</th><th>What varies</th><th>What is measured</th><th>Links to</th></tr></thead><tbody>
+<tr><td>Does it respond?</td><td>Odorant level: zero, worst case, typical, high</td><td>ΔE<sub>00</sub> and ΔL* against time</td><td>R1, R2, R3</td></tr>
+<tr><td>Is it the leak it responds to?</td><td>Odorised gas, unodorised gas, clean air</td><td>Difference from blank samples</td><td>R1, R4</td></tr>
+<tr><td>What fools it?</td><td>Onion, garlic, egg, mustard oil, smoke, bleach, ammonia cleaner, steam</td><td>False-change rate with a confidence bound</td><td>R4</td></tr>
+<tr><td>Does the kitchen ruin it?</td><td>20 to 45 °C, 33% to 98% humidity, oil film, light</td><td>Response before and after exposure</td><td>R8</td></tr>
+<tr><td>How long does it last?</td><td>Warm-oven ageing alongside real-time ageing</td><td>Remaining response over time</td><td>R8, R9</td></tr>
+<tr><td>Can people see it?</td><td>Lighting, distance, colour-vision type</td><td>Correct readings by untrained people</td><td>R5, R6</td></tr>
+<tr><td>Can people fit it?</td><td>Picture instructions, joint shape</td><td>Share fitted correctly first time</td><td>R13</td></tr></tbody></table></div>
+<p>Every run includes samples <strong>without</strong> the active material. If a blank also changes colour, the cause is a stain, not a detection. Samples are coded so that whoever judges the colour does not know which is which.</p>
+<h3>8.4 How many tests are enough?</h3>
+<p>Ten successes out of ten sounds convincing and proves very little. If there are no misses in <i>N</i> tests, the exact 95% upper bound on the miss rate is:</p>
+<div class="eq"><span><i>p</i><sub>max</sub> = 1 − 0.05<sup>1/<i>N</i></sup></span><b>(7)</b></div>
+{{fig:c_n|The highest miss rate still consistent with a perfect record. Showing a miss rate below 5% takes 59 tests without a miss; below 1% takes 299.}}
+<p>The false-change target of 0.1% is harder still: it needs about {{n001}} tape-periods with no false change. That cannot be shown in a laboratory alone, which is one reason for a home pilot. A survey run with a gas distributor could also estimate how common small leaks really are, the missing number in equation 6.</p>
+<h3>8.5 Ageing</h3>
+<p>Waiting four months for every design change is too slow. Warm storage speeds up many reactions, by a factor usually estimated from the Arrhenius equation:</p>
+<div class="eq"><span>AF = exp[ (<i>E</i><sub>a</sub>/<i>R</i>) (1/<i>T</i><sub>use</sub> − 1/<i>T</i><sub>test</sub>) ]</span><b>(8)</b></div>
+{{fig:c_age|Modelled speed-up over a 35 °C kitchen, for three activation energies. The real value for this tape is unknown and has to be measured at several temperatures.}}
+<p>The spread between the lines is the warning. A month at 60 °C could stand for about three months in use or well over a year. Real-time ageing will run alongside, and the four-month life will only be claimed if real-time samples support it.</p></section>
+
+<section id="s9"><h2>9. Safety, standards and approval</h2>
+<p>Any product fixed to a cylinder installation needs more than a working colour change. The project expects to discuss the following before any home use. The exact approvals needed have <strong>not</strong> yet been confirmed.</p>
+<ul><li><strong>Bureau of Indian Standards (BIS):</strong> whether an existing standard applies, or a new one is needed. IS 4576 covers the gas, and oil-company charters cite IS 9798 for regulators and IS 9573 for hoses [[hpcl]].</li><li><strong>Oil marketing companies:</strong> whether an add-on is allowed on their equipment, and how it affects customer insurance cover.</li><li><strong>Petroleum and explosives authorities:</strong> rules for tests and trials that involve cylinders.</li><li><strong>Consumer law:</strong> labelling, claims, batch tracking and recall.</li></ul>
+<p>The long-term hope is for leak indicators to become a normal part of a domestic installation. That case can only be made with independent evidence, so this paper does not ask for a mandate.</p>
+<h3>9.1 Research conduct</h3>
+<p>The founder is a school student. Laboratory work will be supervised by qualified adults, and contracts will be signed by a parent or guardian. Home trials will need informed consent, a way to leave at any time and a working conventional safeguard in every home. Failed results will be published along with successful ones.</p></section>
+
+<section id="s10"><h2>10. Cost and market</h2>
+<h3>10.1 What ₹50 has to cover</h3>
+<p>₹50 is a retail target, not a known cost. It must pay for more than materials.</p>
+<div class="scroll"><table><caption>Table 7. Target split of the ₹50 price. These are goals, not quotations</caption><thead><tr><th>Item</th><th>Target</th><th>Share</th></tr></thead><tbody><tr><td>Materials and coating</td><td>₹10</td><td>20%</td></tr><tr><td>Cutting, packing and instructions</td><td>₹5</td><td>10%</td></tr><tr><td>Batch testing and quality control</td><td>₹5</td><td>10%</td></tr><tr><td>Transport, distributor and shop</td><td>₹15</td><td>30%</td></tr><tr><td>Taxes, returns and certification</td><td>₹8</td><td>16%</td></tr><tr><td>Left for the business</td><td>₹7</td><td>14%</td></tr></tbody></table></div>
+<h3>10.2 Size of the opportunity</h3>
+<p>There were {{homes}} crore active domestic LPG customers on 1 November 2026, of whom 10.57 crore were under the Ujjwala scheme [[ppac]]. Table 8 shows what different levels of use would mean if a tape were replaced three times a year. <strong>These are scenarios, not forecasts</strong>, and replacing it that often depends on a service life nobody has measured yet.</p>
+<div class="scroll"><table><caption>Table 8. Yearly retail sales at ₹50 a tape, three tapes a year, one per home</caption><thead><tr><th>Homes using it</th><th>Tapes a year</th><th>Retail sales</th></tr></thead><tbody><tr><td>0.1% ({{h01}} lakh)</td><td>{{t01}} lakh</td><td>₹{{r01}} crore</td></tr><tr><td>1% ({{h1}} lakh)</td><td>{{t1}} lakh</td><td>₹{{r1}} crore</td></tr><tr><td>10% ({{h10}} crore)</td><td>{{t10}} crore</td><td>₹{{r10}} crore</td></tr></tbody></table></div>
+<p>If the tape lasts a full year, sales fall to a third and households get a better product. The claim on the pack will follow the measured life, not the sales plan.</p>
+<h3>10.3 Route to users</h3>
+<p>The natural channel is the refill. Distributors already visit homes, and the regulator is already being handled. Likely early partners are gas distributors, community kitchens, hostels and safety groups. None has been signed up.</p></section>
+
+<section id="s11"><h2>11. Status, roadmap and stop conditions</h2>
+{{fig:trl|Technology readiness, self-assessed. The concept is formed; laboratory proof is the next step.}}
+<p>The research is supported by a US$9,500 Emergent Ventures grant from the Mercatus Center at George Mason University [[toi]]. The idea also received an INSPIRE MANAK 2025 National Award from the Department of Science and Technology and NIF India, with a ₹10,000 development grant [[avenue]]. The laboratory is being set up.</p>
+{{fig:roadmap|Planned timeline. Dates after May 2027 depend on the results, funding, laboratory access and approvals.}}
+<div class="scroll"><table><caption>Table 9. Decision gates</caption><thead><tr><th>Gate</th><th>Continue if</th><th>Stop or change direction if</th></tr></thead><tbody>
+<tr><td>G1 Material (end April 2027)</td><td>At least one candidate changes clearly more than its blank</td><td>Nothing separates from blanks at worst-case odorant levels</td></tr>
+<tr><td>G2 Independent proof (end May 2027)</td><td>An outside laboratory confirms R1 on repeated samples</td><td>Results cannot be repeated outside the project</td></tr>
+<tr><td>G3 Prototype (end September 2027)</td><td>Common foods and cleaners do not cause a visible change</td><td>False changes cannot be brought near R4</td></tr>
+<tr><td>G4 Before any home (end December 2027)</td><td>Ageing, contact safety and approvals are complete</td><td>Any sign that the tape harms a joint, or misses leaks when aged</td></tr></tbody></table></div></section>
+
+<section id="s12"><h2>12. Limits of this paper</h2>
+<ul><li>No measurement of TS-GLDC exists yet. All performance figures are targets or models.</li><li>The leak models assume round holes, steady pressure and simple mixing.</li><li>The odorant model assumes ideal behaviour, uses ratios measured in propane rather than Indian LPG, and starts from a 1999 standard that has been revised.</li><li>The true rate of small domestic leaks in India is not known.</li><li>The prior-art review is a web search, not a professional patent search.</li><li>Some sources could only be read in summary. They are marked in the reference list.</li></ul></section>
+
+<section id="s13"><h2>13. Conclusion</h2>
+<p>The case for TS-GLDC is reasonable but unproven. LPG leaks start at a few known joints, the most common warning depends on a human nose, and indicator tapes already work for another gas. The modelling suggests that a passive tape <em>could</em> receive enough odorant to show a modest leak within an hour, if it catches a good share of the escaping gas.</p>
+<p>The same modelling shows where the idea is weakest: a full cylinder carries the least odorant in its vapour, and even a small false-alarm rate would destroy trust. Those two questions come first, before price, packaging or scale. If the answer is no, the project will say so.</p></section>
+
+<section id="ip"><h2>Disclosure and intellectual property</h2>
+<p>This paper describes the problem, general background, targets and test methods. It leaves out the active material, its preparation and project-specific design features. Those will be shared only after patent advice, because Indian law has no general grace period for an inventor's own publication [[kk]]. Laboratories and reviewers can ask for a confidential discussion.</p></section>
+<section id="symbols"><h2>Appendix A. Model inputs</h2>
+<div class="scroll"><table><thead><tr><th>Quantity</th><th>Value</th><th>Basis</th></tr></thead><tbody>
+<tr><td>Temperature</td><td>30 °C</td><td>Assumed warm kitchen</td></tr><tr><td>Gas make-up</td><td>40% propane, 60% butane by moles</td><td>Assumed</td></tr><tr><td>Flammable range</td><td>1.8% to 9.5%</td><td>Refinery data sheet [[nrl]]</td></tr><tr><td>Regulator outlet</td><td>2.94 kPa gauge</td><td>300 mm water, product listing [[amazon]]</td></tr><tr><td>Cylinder pressure</td><td>6 bar absolute</td><td>Assumed; varies with temperature and mix</td></tr><tr><td>Discharge coefficient</td><td>0.60</td><td>Usual value for a sharp-edged hole</td></tr><tr><td>Floor layer</td><td>2.25 m³, 0.5 air changes/h</td><td>Assumed cautious case</td></tr><tr><td>Odorant dose</td><td>20 ppm by mass</td><td>IS 4576:1999, note 5 [[is4576]]</td></tr><tr><td>Vapour/liquid ratio <i>K</i></td><td>0.25 (0.20 to 0.35)</td><td>Published values in propane [[us]]</td></tr><tr><td>Visible change</td><td>0.1 optical density, ε = 10⁴, 10 cm²</td><td>Assumed</td></tr></tbody></table></div>
+<p>The code for every calculation is in <code>model.py</code> in this paper's repository. Change an input, run <code>python3 build.py</code>, and the figures and numbers update.</p></section>
